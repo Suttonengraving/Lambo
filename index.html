@@ -7,7 +7,7 @@
   <style>
     /* =========================================================================
        LAMBO — STRICT 1-BIT STARRY NIGHT RETRO STYLING
-       Zero external fonts, zero external assets, 100% offline.
+       Zero external fonts, zero external assets, works 100% offline.
        ========================================================================= */
     * {
       box-sizing: border-box;
@@ -16,6 +16,11 @@
       -webkit-tap-highlight-color: transparent;
       user-select: none;
       -webkit-user-select: none;
+    }
+
+    input, textarea {
+      user-select: text;
+      -webkit-user-select: text;
     }
 
     html, body {
@@ -131,6 +136,306 @@
       cursor: pointer;
     }
 
+    /* Start Screen Top Utility Strip */
+    .start-bar {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      right: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      z-index: 10;
+      pointer-events: none;
+    }
+
+    .start-bar.hidden {
+      display: none;
+    }
+
+    .plays-badge {
+      background: #000000;
+      border: 1px solid #ffffff;
+      padding: 3px 6px;
+      font-size: 10px;
+      font-weight: bold;
+      letter-spacing: 0.5px;
+      color: #ffffff;
+      pointer-events: auto;
+    }
+
+    .start-actions {
+      display: flex;
+      gap: 6px;
+      pointer-events: auto;
+    }
+
+    .mini-btn {
+      background: #000000;
+      color: #ffffff;
+      border: 1px solid #ffffff;
+      padding: 3px 7px;
+      font-family: inherit;
+      font-size: 10px;
+      font-weight: bold;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+    }
+
+    .mini-btn:hover,
+    .mini-btn:active {
+      background: #ffffff;
+      color: #000000;
+    }
+
+    /* 1-Bit Overlay Panels (Game Over, Leaderboard, Feedback) */
+    .overlay-panel {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.90);
+      display: flex;
+      flex-direction: column;
+      padding: 14px 14px 12px;
+      gap: 9px;
+      z-index: 20;
+      overflow-y: auto;
+      touch-action: auto;
+    }
+
+    .overlay-panel.hidden {
+      display: none;
+    }
+
+    .modal-panel {
+      z-index: 30;
+      background: rgba(0, 0, 0, 0.95);
+      justify-content: flex-start;
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 2px solid #ffffff;
+      padding-bottom: 6px;
+    }
+
+    .panel-title {
+      font-size: 16px;
+      font-weight: 900;
+      letter-spacing: 1px;
+    }
+
+    .go-title {
+      text-align: center;
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      line-height: 1.05;
+    }
+
+    .go-subtitle {
+      text-align: center;
+      font-size: 11px;
+      font-weight: bold;
+      letter-spacing: 0.5px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px 12px;
+      border: 2px solid #ffffff;
+      padding: 7px 10px;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    .stat-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .stat-k {
+      color: #aaaaaa;
+    }
+
+    .submit-row {
+      display: flex;
+      gap: 6px;
+    }
+
+    .submit-row.hidden {
+      display: none;
+    }
+
+    .retro-input,
+    .retro-textarea {
+      width: 100%;
+      background: #000000;
+      color: #ffffff;
+      border: 2px solid #ffffff;
+      padding: 6px 8px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: bold;
+      outline: none;
+      border-radius: 0;
+    }
+
+    .retro-input::placeholder,
+    .retro-textarea::placeholder {
+      color: #888888;
+    }
+
+    .retro-textarea {
+      resize: none;
+      min-height: 110px;
+      line-height: 1.35;
+    }
+
+    .retro-btn {
+      background: #ffffff;
+      color: #000000;
+      border: 2px solid #ffffff;
+      padding: 7px 12px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .retro-btn:hover,
+    .retro-btn:active {
+      background: #000000;
+      color: #ffffff;
+    }
+
+    .retro-btn:disabled {
+      opacity: 0.5;
+      cursor: default;
+    }
+
+    .retro-btn-outline {
+      background: #000000;
+      color: #ffffff;
+      border: 2px solid #ffffff;
+      padding: 6px 10px;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: bold;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+    }
+
+    .retro-btn-outline:hover,
+    .retro-btn-outline:active {
+      background: #ffffff;
+      color: #000000;
+    }
+
+    .status-msg {
+      font-size: 11px;
+      font-weight: bold;
+      text-align: center;
+      min-height: 14px;
+    }
+
+    .status-msg:empty {
+      display: none;
+    }
+
+    /* Global Top 10 Box */
+    .board-box {
+      flex: 1;
+      min-height: 115px;
+      border: 2px solid #ffffff;
+      padding: 7px 9px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      overflow-y: auto;
+    }
+
+    .board-heading {
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      text-align: center;
+      border-bottom: 1px solid #ffffff;
+      padding-bottom: 4px;
+      margin-bottom: 2px;
+    }
+
+    .board-list {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    .board-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .board-rank {
+      color: #aaaaaa;
+      width: 24px;
+      flex-shrink: 0;
+    }
+
+    .board-name {
+      flex: 1;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .board-score {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .board-empty {
+      font-size: 11px;
+      color: #aaaaaa;
+      text-align: center;
+      padding: 12px 4px;
+    }
+
+    .go-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: auto;
+    }
+
+    .go-play-btn {
+      flex: 1;
+      padding: 10px 12px;
+      font-size: 15px;
+    }
+
+    .fb-note {
+      font-size: 11px;
+      color: #aaaaaa;
+      line-height: 1.35;
+    }
+
+    .fb-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 10px;
+      color: #aaaaaa;
+    }
+
     /* Bottom Touch Controls Bar */
     .touch-bar {
       width: 100%;
@@ -192,9 +497,100 @@
       <button class="mute-btn" id="muteBtn" aria-label="Toggle Sound">SFX: ON</button>
     </div>
 
-    <!-- Main 1-Bit Game Canvas -->
+    <!-- Main 1-Bit Game Canvas & Overlays -->
     <div class="canvas-frame" id="canvasFrame">
       <canvas id="gameCanvas" width="360" height="600"></canvas>
+
+      <!-- Start Screen Utility Strip -->
+      <div class="start-bar" id="startBar">
+        <div class="plays-badge" id="playsLabel">PLAYS: --</div>
+        <div class="start-actions">
+          <button class="mini-btn" id="btnOpenBoard" type="button">TOP 10</button>
+          <button class="mini-btn" id="btnOpenFeedbackStart" type="button">FEEDBACK</button>
+        </div>
+      </div>
+
+      <!-- Game Over + Global Top 10 Overlay -->
+      <div class="overlay-panel hidden" id="gameOverOverlay">
+        <div>
+          <div class="go-title">GAME OVER</div>
+          <div class="go-subtitle" id="goSubtitle">LAMBO DRIFTED BACK DOWN</div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-row"><span class="stat-k">SCORE</span><span id="goScore">0</span></div>
+          <div class="stat-row"><span class="stat-k">BEST</span><span id="goBest">0</span></div>
+          <div class="stat-row"><span class="stat-k">ALT</span><span id="goAlt">0</span></div>
+          <div class="stat-row"><span class="stat-k">DONUTS</span><span id="goDonuts">0</span></div>
+        </div>
+
+        <div class="submit-row" id="scoreSubmitRow">
+          <input
+            class="retro-input"
+            id="playerNameInput"
+            type="text"
+            maxlength="12"
+            placeholder="ENTER NAME (MAX 12)"
+            autocomplete="nickname"
+          />
+          <button class="retro-btn" id="btnSaveScore" type="button">SAVE</button>
+        </div>
+        <div class="status-msg" id="scoreStatus"></div>
+
+        <div class="board-box">
+          <div class="board-heading">GLOBAL TOP 10</div>
+          <div class="board-list" id="goLeaderboardList">
+            <div class="board-empty">LOADING SCORES...</div>
+          </div>
+        </div>
+
+        <div class="go-actions">
+          <button class="retro-btn go-play-btn" id="btnPlayAgain" type="button">PLAY AGAIN</button>
+          <button class="retro-btn-outline" id="btnOpenFeedbackGO" type="button">FEEDBACK</button>
+        </div>
+      </div>
+
+      <!-- Standalone Top 10 Modal (from Start Screen) -->
+      <div class="overlay-panel modal-panel hidden" id="boardModal">
+        <div class="panel-header">
+          <span class="panel-title">GLOBAL TOP 10</span>
+          <button class="retro-btn-outline" id="btnCloseBoard" type="button">CLOSE</button>
+        </div>
+        <div class="fb-note" id="boardModalPlays">TOTAL PLAYS: --</div>
+        <div class="board-box">
+          <div class="board-list" id="boardModalList">
+            <div class="board-empty">LOADING SCORES...</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Private Feedback Modal -->
+      <div class="overlay-panel modal-panel hidden" id="feedbackModal">
+        <div class="panel-header">
+          <span class="panel-title">FEEDBACK</span>
+          <button class="retro-btn-outline" id="btnCloseFeedback" type="button">CLOSE</button>
+        </div>
+        <div class="fb-note">PRIVATE NOTE TO THE CREATOR (NOT SHOWN PUBLICLY).</div>
+        <input
+          class="retro-input"
+          id="fbNameInput"
+          type="text"
+          maxlength="24"
+          placeholder="YOUR NAME (OPTIONAL)"
+        />
+        <textarea
+          class="retro-textarea"
+          id="fbMsgInput"
+          maxlength="300"
+          placeholder="BUGS, IDEAS, OR SAY HI..."
+        ></textarea>
+        <div class="fb-meta">
+          <span>MAX 300 CHARS</span>
+          <span id="fbCharCount">0/300</span>
+        </div>
+        <button class="retro-btn" id="btnSendFeedback" type="button">SEND FEEDBACK</button>
+        <div class="status-msg" id="fbStatus"></div>
+      </div>
     </div>
 
     <!-- Responsive Mobile / Desktop Touch Controls -->
@@ -206,12 +602,15 @@
 
   <script>
     /* =========================================================================
-       LAMBO — 100% OFFLINE 1-BIT STARRY NIGHT VERTICAL JUMPER
+       LAMBO — 1-BIT STARRY NIGHT VERTICAL JUMPER
        All sprites are embedded 1-bit pixel matrices.
        All sound effects are synthesized via Web Audio API.
        ========================================================================= */
     (function () {
       "use strict";
+
+      // Paste your Google Apps Script Web App /exec URL between the quotes:
+      const API_URL = "https://script.google.com/macros/s/AKfycbz2gY9ZFcVDv8AO6N8U1xu62cLOMy_bOX2TO2QhMkIWgUY0lx0_5T9VrQzx19i4_OFMuA/exec";
 
       const W = 360;
       const H = 600;
@@ -227,14 +626,45 @@
       const btnLeft = document.getElementById("btnLeft");
       const btnRight = document.getElementById("btnRight");
 
+      // Leaderboard & Feedback DOM elements
+      const startBar = document.getElementById("startBar");
+      const playsLabel = document.getElementById("playsLabel");
+      const btnOpenBoard = document.getElementById("btnOpenBoard");
+      const btnOpenFeedbackStart = document.getElementById("btnOpenFeedbackStart");
+
+      const gameOverOverlay = document.getElementById("gameOverOverlay");
+      const goSubtitle = document.getElementById("goSubtitle");
+      const goAlt = document.getElementById("goAlt");
+      const goDonuts = document.getElementById("goDonuts");
+      const goScore = document.getElementById("goScore");
+      const goBest = document.getElementById("goBest");
+      const scoreSubmitRow = document.getElementById("scoreSubmitRow");
+      const playerNameInput = document.getElementById("playerNameInput");
+      const btnSaveScore = document.getElementById("btnSaveScore");
+      const scoreStatus = document.getElementById("scoreStatus");
+      const goLeaderboardList = document.getElementById("goLeaderboardList");
+      const btnPlayAgain = document.getElementById("btnPlayAgain");
+      const btnOpenFeedbackGO = document.getElementById("btnOpenFeedbackGO");
+
+      const boardModal = document.getElementById("boardModal");
+      const boardModalPlays = document.getElementById("boardModalPlays");
+      const boardModalList = document.getElementById("boardModalList");
+      const btnCloseBoard = document.getElementById("btnCloseBoard");
+
+      const feedbackModal = document.getElementById("feedbackModal");
+      const fbNameInput = document.getElementById("fbNameInput");
+      const fbMsgInput = document.getElementById("fbMsgInput");
+      const fbCharCount = document.getElementById("fbCharCount");
+      const fbStatus = document.getElementById("fbStatus");
+      const btnSendFeedback = document.getElementById("btnSendFeedback");
+      const btnCloseFeedback = document.getElementById("btnCloseFeedback");
+
       // =======================================================================
       // 1-BIT PIXEL ART MATRICES
       // '.' = transparent, '#' = white (#FFFFFF), 'B' = black (#000000)
       // =======================================================================
 
       // Lambo — Frame 0: Normal / Midair (20x28 -> drawn at 2x = 40x56)
-      // Includes fluffy wool, U-shaped ear, rounded snout, dot eye, tiny smile,
-      // cute nub tail on back, tucked front hooves, and long springy back legs.
       const LAMBO_NORMAL = [
         "....######..........",
         "..##########........",
@@ -251,9 +681,9 @@
         ".#############......",
         ".###B#B##B#B###.....",
         ".###B#B##B#B###.....",
-        "###BBBB##BBBB##.....",
-        "##B#B#B##B#B###.....",
-        "###B###B#B#####.....",
+        "####BBB##BBB###.....",
+        "####B#B##B#B###.....",
+        "###############.....",
         ".#############......",
         "..###########.......",
         "...#########........",
@@ -285,9 +715,9 @@
         ".#############......",
         ".###B#B##B#B###.....",
         ".###B#B##B#B###.....",
-        "###BBBB##BBBB##.....",
-        "##B#B#B##B#B###.....",
-        "###B###B#B#####.....",
+        "####BBB##BBB###.....",
+        "####B#B##B#B###.....",
+        "###############.....",
         ".#############......",
         "..###########.......",
         "...#########........",
@@ -501,6 +931,272 @@
       }
 
       // =======================================================================
+      // ONLINE LEADERBOARD, PLAY COUNTER & PRIVATE FEEDBACK (OFFLINE-SAFE)
+      // =======================================================================
+      let cachedPlays = null;
+      let cachedScores = null;
+      let apiFailed = false;
+      let scoreSubmittedThisRun = false;
+      let isSubmittingScore = false;
+      let isSubmittingFeedback = false;
+
+      function isApiConfigured() {
+        return (
+          typeof API_URL === "string" &&
+          API_URL.indexOf("https://") === 0 &&
+         API_URL.indexOf("PASTE_YOUR_EXEC_URL_HERE") === -1
+        );
+      }
+
+      function loadSavedPlayerName() {
+        try {
+          return window.localStorage.getItem("lambo_player_name") || "";
+        } catch (e) {
+          return "";
+        }
+      }
+
+      function savePlayerName(name) {
+        try {
+          if (name) window.localStorage.setItem("lambo_player_name", name);
+        } catch (e) {}
+      }
+
+      function updatePlaysUI() {
+        if (!isApiConfigured()) {
+          playsLabel.textContent = "LOCAL MODE";
+          boardModalPlays.textContent = "OFFLINE — LOCAL BEST ONLY";
+        } else if (cachedPlays !== null) {
+          playsLabel.textContent = "PLAYS: " + cachedPlays;
+          boardModalPlays.textContent = "TOTAL PLAYS: " + cachedPlays;
+        } else if (apiFailed) {
+          playsLabel.textContent = "PLAYS: --";
+          boardModalPlays.textContent = "OFFLINE — COULD NOT LOAD PLAYS";
+        } else {
+          playsLabel.textContent = "PLAYS: ...";
+          boardModalPlays.textContent = "TOTAL PLAYS: ...";
+        }
+      }
+
+      function renderBoardInto(container) {
+        container.textContent = "";
+        if (!isApiConfigured()) {
+          const msg = document.createElement("div");
+          msg.className = "board-empty";
+          msg.textContent = "OFFLINE — LOCAL BEST ONLY";
+          container.appendChild(msg);
+          return;
+        }
+        if (cachedScores === null) {
+          const msg = document.createElement("div");
+          msg.className = "board-empty";
+          msg.textContent = apiFailed ? "OFFLINE — COULD NOT LOAD SCORES" : "LOADING SCORES...";
+          container.appendChild(msg);
+          return;
+        }
+        if (cachedScores.length === 0) {
+          const msg = document.createElement("div");
+          msg.className = "board-empty";
+          msg.textContent = "NO SCORES YET — BE #1!";
+          container.appendChild(msg);
+          return;
+        }
+
+        cachedScores.forEach((entry, idx) => {
+          const row = document.createElement("div");
+          row.className = "board-row";
+
+          const rank = document.createElement("span");
+          rank.className = "board-rank";
+          rank.textContent = (idx + 1) + ".";
+
+          const name = document.createElement("span");
+          name.className = "board-name";
+          name.textContent = String(entry.name || "ANON");
+
+          const score = document.createElement("span");
+          score.className = "board-score";
+          score.textContent = String(entry.score || 0);
+
+          row.appendChild(rank);
+          row.appendChild(name);
+          row.appendChild(score);
+          container.appendChild(row);
+        });
+      }
+
+      function refreshBoardViews() {
+        updatePlaysUI();
+        renderBoardInto(goLeaderboardList);
+        renderBoardInto(boardModalList);
+      }
+
+      function fetchStats(countVisit) {
+        if (!isApiConfigured()) {
+          refreshBoardViews();
+          return;
+        }
+        const url = countVisit ? API_URL + "?visit=1" : API_URL;
+        fetch(url, { method: "GET", redirect: "follow" })
+          .then((res) => {
+            if (!res.ok) throw new Error("HTTP " + res.status);
+            return res.json();
+          })
+          .then((data) => {
+            apiFailed = false;
+            if (typeof data.plays === "number") cachedPlays = data.plays;
+            if (Array.isArray(data.scores)) cachedScores = data.scores;
+            refreshBoardViews();
+          })
+          .catch(() => {
+            apiFailed = true;
+            refreshBoardViews();
+          });
+      }
+
+      function submitScore() {
+        if (!isApiConfigured() || isSubmittingScore || scoreSubmittedThisRun || totalScore <= 0) {
+          return;
+        }
+        const raw = (playerNameInput.value || "").trim().toUpperCase().slice(0, 12);
+        const name = raw || "ANON";
+        if (raw) savePlayerName(raw);
+
+        isSubmittingScore = true;
+        btnSaveScore.disabled = true;
+        scoreStatus.textContent = "SAVING SCORE...";
+
+        fetch(API_URL, {
+          method: "POST",
+          redirect: "follow",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ name: name, score: totalScore })
+        })
+          .then((res) => {
+            if (!res.ok) throw new Error("HTTP " + res.status);
+            return res.json();
+          })
+          .then((data) => {
+            apiFailed = false;
+            scoreSubmittedThisRun = true;
+            if (typeof data.plays === "number") cachedPlays = data.plays;
+            if (Array.isArray(data.scores)) cachedScores = data.scores;
+            scoreSubmitRow.classList.add("hidden");
+            scoreStatus.textContent = "SCORE SAVED!";
+            refreshBoardViews();
+          })
+          .catch(() => {
+            scoreStatus.textContent = "COULD NOT SAVE (OFFLINE?)";
+            btnSaveScore.disabled = false;
+          })
+          .finally(() => {
+            isSubmittingScore = false;
+          });
+      }
+
+      function submitFeedback() {
+        if (!isApiConfigured()) {
+          fbStatus.textContent = "OFFLINE — FEEDBACK NOT CONFIGURED.";
+          return;
+        }
+        if (isSubmittingFeedback) return;
+
+        const message = (fbMsgInput.value || "").trim().slice(0, 300);
+        if (!message) {
+          fbStatus.textContent = "ENTER A MESSAGE FIRST.";
+          return;
+        }
+        const name = (fbNameInput.value || "").trim().slice(0, 24) || "ANON";
+
+        isSubmittingFeedback = true;
+        btnSendFeedback.disabled = true;
+        fbStatus.textContent = "SENDING...";
+
+        fetch(API_URL, {
+          method: "POST",
+          redirect: "follow",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ type: "feedback", name: name, message: message })
+        })
+          .then((res) => {
+            if (!res.ok) throw new Error("HTTP " + res.status);
+            return res.json();
+          })
+          .then(() => {
+            fbMsgInput.value = "";
+            fbCharCount.textContent = "0/300";
+            fbStatus.textContent = "SENT! THANKS FOR PLAYING.";
+          })
+          .catch(() => {
+            fbStatus.textContent = "COULD NOT SEND (OFFLINE?)";
+          })
+          .finally(() => {
+            isSubmittingFeedback = false;
+            btnSendFeedback.disabled = false;
+          });
+      }
+
+      function updateStartBarVisibility() {
+        startBar.classList.toggle("hidden", gameState !== "START");
+      }
+
+      function openGameOverOverlay() {
+        goSubtitle.textContent = pastMoonReached
+          ? "* PAST THE MOON! *"
+          : "LAMBO DRIFTED BACK DOWN";
+        goAlt.textContent = String(maxAltitude);
+        goDonuts.textContent = String(donutCount);
+        goScore.textContent = String(totalScore);
+        goBest.textContent = String(bestScore);
+
+        scoreStatus.textContent = "";
+        btnSaveScore.disabled = false;
+
+        if (isApiConfigured() && totalScore > 0 && !scoreSubmittedThisRun) {
+          playerNameInput.value = loadSavedPlayerName();
+          scoreSubmitRow.classList.remove("hidden");
+        } else {
+          scoreSubmitRow.classList.add("hidden");
+        }
+
+        gameOverOverlay.classList.remove("hidden");
+        refreshBoardViews();
+        if (isApiConfigured()) fetchStats(false);
+      }
+
+      function openBoardModal() {
+        boardModal.classList.remove("hidden");
+        refreshBoardViews();
+        if (isApiConfigured()) fetchStats(false);
+      }
+
+      function openFeedbackModal() {
+        fbStatus.textContent = "";
+        if (!fbNameInput.value) fbNameInput.value = loadSavedPlayerName();
+        fbCharCount.textContent = fbMsgInput.value.length + "/300";
+        feedbackModal.classList.remove("hidden");
+      }
+
+      function closeAllModals() {
+        boardModal.classList.add("hidden");
+        feedbackModal.classList.add("hidden");
+      }
+
+      function closeAllOverlays() {
+        closeAllModals();
+        gameOverOverlay.classList.add("hidden");
+      }
+
+      function isTypingOrModalOpen() {
+        const active = document.activeElement;
+        const isTyping = active && (active.tagName === "INPUT" || active.tagName === "TEXTAREA");
+        const modalOpen =
+          !boardModal.classList.contains("hidden") ||
+          !feedbackModal.classList.contains("hidden");
+        return isTyping || modalOpen;
+      }
+
+      // =======================================================================
       // PHYSICS, STATE & SAFE LOCALSTORAGE
       // =======================================================================
       const GRAVITY = 1350;
@@ -514,7 +1210,7 @@
 
       const LAMBO_W = 40;
       const LAMBO_H = 56;
-      const FULL_MOON_ALT = 1200; // Altitude milestone where crescent becomes Full Moon
+      const PAST_MOON_ALT = 2500; // Altitude milestone for Past the Moon
 
       let gameState = "START"; // "START" | "PLAYING" | "GAMEOVER"
       let bestScore = 0;
@@ -553,7 +1249,7 @@
       let donutCount = 0;
       let totalScore = 0;
       let highestPlatformY = 0;
-      let fullMoonReached = false;
+      let pastMoonReached = false;
       let milestoneTimer = 0;
       let globalTime = 0;
 
@@ -587,8 +1283,9 @@
         maxAltitude = 0;
         donutCount = 0;
         totalScore = 0;
-        fullMoonReached = false;
+        pastMoonReached = false;
         milestoneTimer = 0;
+        scoreSubmittedThisRun = false;
         platforms = [];
         donuts = [];
         particles = [];
@@ -882,14 +1579,14 @@
         const targetCamY = lambo.y - H * 0.42;
         if (targetCamY < cameraY) cameraY = targetCamY;
 
-        // Altitude & Full Moon milestone
+        // Altitude & Past the Moon milestone (2500+)
         const currentAlt = Math.max(0, Math.floor(-cameraY / 10));
         if (currentAlt > maxAltitude) {
           maxAltitude = currentAlt;
           updateHUD();
 
-          if (!fullMoonReached && maxAltitude >= FULL_MOON_ALT) {
-            fullMoonReached = true;
+          if (!pastMoonReached && maxAltitude >= PAST_MOON_ALT) {
+            pastMoonReached = true;
             milestoneTimer = 3.0;
             playMilestoneSound();
           }
@@ -925,6 +1622,8 @@
           gameState = "GAMEOVER";
           playGameOverSound();
           updateHUD();
+          updateStartBarVisibility();
+          openGameOverOverlay();
         }
       }
 
@@ -943,15 +1642,14 @@
       }
 
       function drawPixelMoon() {
-        // Moon parallaxes gently downward; transitions from crescent to Full Moon at milestone
-        const progress = Math.min(1, maxAltitude / FULL_MOON_ALT);
+        // Locked to the exact smiling crescent from the intro screen,
+        // with gentle downward parallax as Lambo climbs toward 2500.
+        const progress = Math.min(1, maxAltitude / PAST_MOON_ALT);
         const cx = W - 76;
         const cy = Math.round(92 + progress * 110);
         const r = 34;
         const px = 4;
-
-        // Shadow offset slides away as progress approaches 1.0 -> reveals Full Moon
-        const shadowShiftX = 14 + progress * (r * 2);
+        const shadowShiftX = 14;
 
         ctx.fillStyle = "#FFFFFF";
         for (let y = -r; y <= r; y += px) {
@@ -966,16 +1664,11 @@
           }
         }
 
-        // Crisp 1-bit pixel craters
+        // Crisp 1-bit pixel eye & Lambo smirk
         ctx.fillStyle = "#000000";
         ctx.fillRect(cx - 18, cy - 8, 4, 4);
         ctx.fillRect(cx - 12, cy + 12, 8, 4);
         ctx.fillRect(cx - 8, cy + 16, 4, 4);
-        if (fullMoonReached) {
-          ctx.fillRect(cx + 8, cy - 12, 8, 4);
-          ctx.fillRect(cx + 12, cy - 8, 4, 4);
-          ctx.fillRect(cx + 10, cy + 8, 4, 4);
-        }
       }
 
       function drawPlatform(p) {
@@ -984,7 +1677,6 @@
         const pw = p.w;
 
         if (p.type === "fragile") {
-          // Dashed / cracked 1-bit outline for fragile one-bounce platforms
           ctx.fillStyle = "#FFFFFF";
           for (let x = sx; x < sx + pw - 4; x += 10) {
             ctx.fillRect(x, sy + 2, 6, 3);
@@ -993,7 +1685,6 @@
           return;
         }
 
-        // Solid 1-bit cloud/ledge platform
         ctx.fillStyle = "#FFFFFF";
         ctx.fillRect(sx + 4, sy, pw - 8, 10);
         ctx.fillRect(sx + 2, sy + 2, pw - 4, 8);
@@ -1008,7 +1699,6 @@
           ctx.fillRect(sx + 6, sy + 6, pw - 12, 2);
         }
 
-        // Attached power-ups
         if (p.item) {
           if (p.item.type === "spring") {
             const spX = sx + p.item.offsetX;
@@ -1025,11 +1715,9 @@
       }
 
       function drawStartScreen() {
-        // Darkened vignette box inside canvas
         ctx.fillStyle = "rgba(0, 0, 0, 0.78)";
         ctx.fillRect(0, 0, W, H);
 
-        // Bold Retro Pixel Title
         ctx.fillStyle = "#FFFFFF";
         ctx.textAlign = "center";
         ctx.font = "900 54px 'Courier New', monospace";
@@ -1038,19 +1726,16 @@
         ctx.font = "bold 14px 'Courier New', monospace";
         ctx.fillText("JUMP TO THE MOON", W / 2, 166);
 
-        // Animated bouncing Lambo preview
         const bouncePhase = Math.abs(Math.sin(globalTime * 4.2));
         const previewY = 262 - Math.round(bouncePhase * 34);
         const previewFrame = bouncePhase < 0.14 ? LAMBO_BOUNCE : LAMBO_NORMAL;
         drawMatrix(previewFrame, W / 2 - 30, previewY, 3, false);
 
-        // Preview platform under Lambo
         ctx.fillStyle = "#FFFFFF";
         ctx.fillRect(W / 2 - 42, 348, 84, 8);
         ctx.fillStyle = "#000000";
         ctx.fillRect(W / 2 - 34, 352, 68, 2);
 
-        // Concise controls hint
         ctx.strokeStyle = "#FFFFFF";
         ctx.lineWidth = 1;
         ctx.strokeRect(36, 386, W - 72, 82);
@@ -1061,7 +1746,6 @@
         ctx.fillText("MOBILE: LEFT / RIGHT BUTTONS", W / 2, 434);
         ctx.fillText("GRAB DONUTS, SPRINGS & ROCKETS", W / 2, 456);
 
-        // Blinking PLAY / START button
         const btnW = 210;
         const btnH = 46;
         const btnX = W / 2 - btnW / 2;
@@ -1080,60 +1764,6 @@
         }
       }
 
-      function drawGameOverScreen() {
-        ctx.fillStyle = "rgba(0, 0, 0, 0.86)";
-        ctx.fillRect(0, 0, W, H);
-
-        ctx.fillStyle = "#FFFFFF";
-        ctx.textAlign = "center";
-        ctx.font = "900 38px 'Courier New', monospace";
-        ctx.fillText("GAME OVER", W / 2, 148);
-
-        ctx.font = "bold 13px 'Courier New', monospace";
-        ctx.fillText(
-          fullMoonReached ? "* FULL MOON REACHED! *" : "LAMBO DRIFTED BACK DOWN",
-          W / 2,
-          178
-        );
-
-        // Stats Box
-        ctx.strokeStyle = "#FFFFFF";
-        ctx.lineWidth = 2;
-        ctx.strokeRect(48, 214, W - 96, 174);
-
-        ctx.font = "bold 14px 'Courier New', monospace";
-        ctx.textAlign = "left";
-        ctx.fillText("ALTITUDE:", 70, 250);
-        ctx.fillText("DONUTS:", 70, 286);
-        ctx.fillText("SCORE:", 70, 322);
-        ctx.fillText("BEST:", 70, 358);
-
-        ctx.textAlign = "right";
-        ctx.fillText(String(maxAltitude), W - 70, 250);
-        ctx.fillText(String(donutCount), W - 70, 286);
-        ctx.fillText(String(totalScore), W - 70, 322);
-        ctx.fillText(String(bestScore), W - 70, 358);
-
-        // Restart Button
-        const btnW = 210;
-        const btnH = 46;
-        const btnX = W / 2 - btnW / 2;
-        const btnY = 428;
-
-        ctx.fillStyle = "#FFFFFF";
-        ctx.fillRect(btnX, btnY, btnW, btnH);
-        ctx.fillStyle = "#000000";
-        ctx.textAlign = "center";
-        ctx.font = "900 18px 'Courier New', monospace";
-        ctx.fillText("PLAY AGAIN", W / 2, btnY + 29);
-
-        if (Math.floor(globalTime * 2.5) % 2 === 0) {
-          ctx.fillStyle = "#FFFFFF";
-          ctx.font = "bold 11px 'Courier New', monospace";
-          ctx.fillText("TAP OR PRESS SPACE / ENTER", W / 2, 498);
-        }
-      }
-
       function render() {
         ctx.fillStyle = "#000000";
         ctx.fillRect(0, 0, W, H);
@@ -1146,12 +1776,10 @@
           return;
         }
 
-        // Platforms
         for (let i = 0; i < platforms.length; i++) {
           if (!platforms[i].broken) drawPlatform(platforms[i]);
         }
 
-        // Donuts
         for (let i = 0; i < donuts.length; i++) {
           const d = donuts[i];
           if (d.collected) continue;
@@ -1159,14 +1787,12 @@
           drawMatrix(SPRITE_DONUT, d.x, d.y - cameraY + bob, 2, false);
         }
 
-        // Particles
         ctx.fillStyle = "#FFFFFF";
         for (let i = 0; i < particles.length; i++) {
           const pt = particles[i];
           ctx.fillRect(Math.round(pt.x), Math.round(pt.y - cameraY), pt.size, pt.size);
         }
 
-        // Lambo
         if (lambo) {
           const lx = Math.round(lambo.x);
           const ly = Math.round(lambo.y - cameraY);
@@ -1186,7 +1812,6 @@
           drawMatrix(frame, lx, ly, 2, lambo.facingLeft);
         }
 
-        // Floating Texts
         ctx.fillStyle = "#FFFFFF";
         ctx.font = "bold 13px 'Courier New', monospace";
         ctx.textAlign = "center";
@@ -1195,7 +1820,7 @@
           ctx.fillText(ft.text, Math.round(ft.x), Math.round(ft.y - cameraY));
         }
 
-        // Full Moon Milestone Banner
+        // Past the Moon Milestone Banner (Altitude 2500+)
         if (milestoneTimer > 0) {
           ctx.fillStyle = "#000000";
           ctx.fillRect(34, 54, W - 68, 42);
@@ -1205,11 +1830,7 @@
           ctx.fillStyle = "#FFFFFF";
           ctx.font = "bold 15px 'Courier New', monospace";
           ctx.textAlign = "center";
-          ctx.fillText("* FULL MOON REACHED! *", W / 2, 80);
-        }
-
-        if (gameState === "GAMEOVER") {
-          drawGameOverScreen();
+          ctx.fillText("* PAST THE MOON! *", W / 2, 80);
         }
       }
 
@@ -1218,11 +1839,19 @@
       // =======================================================================
       function startGame() {
         unlockAudio();
+        closeAllOverlays();
         resetGame();
         gameState = "PLAYING";
+        updateStartBarVisibility();
       }
 
       window.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          closeAllModals();
+          return;
+        }
+        if (isTypingOrModalOpen()) return;
+
         if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") {
           input.left = true;
         } else if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") {
@@ -1243,7 +1872,6 @@
         }
       });
 
-      // Canvas click/tap to start or steer
       function handleCanvasTouch(clientX) {
         const rect = canvasFrame.getBoundingClientRect();
         const relX = clientX - rect.left;
@@ -1259,19 +1887,23 @@
       }
 
       canvas.addEventListener("click", () => {
-        if (gameState === "START" || gameState === "GAMEOVER") {
+        if (isTypingOrModalOpen()) return;
+        if (gameState === "START") {
           startGame();
         }
       });
 
       canvas.addEventListener("touchstart", (e) => {
+        if (isTypingOrModalOpen()) return;
         e.preventDefault();
         unlockAudio();
-        if (gameState === "START" || gameState === "GAMEOVER") {
+        if (gameState === "START") {
           startGame();
           return;
         }
-        if (e.touches.length > 0) handleCanvasTouch(e.touches[0].clientX);
+        if (gameState === "PLAYING" && e.touches.length > 0) {
+          handleCanvasTouch(e.touches[0].clientX);
+        }
       }, { passive: false });
 
       canvas.addEventListener("touchmove", (e) => {
@@ -1316,6 +1948,28 @@
         muteBtn.textContent = isMuted ? "SFX: OFF" : "SFX: ON";
       });
 
+      // Overlay & Modal Button Bindings
+      btnOpenBoard.addEventListener("click", openBoardModal);
+      btnCloseBoard.addEventListener("click", () => boardModal.classList.add("hidden"));
+
+      btnOpenFeedbackStart.addEventListener("click", openFeedbackModal);
+      btnOpenFeedbackGO.addEventListener("click", openFeedbackModal);
+      btnCloseFeedback.addEventListener("click", () => feedbackModal.classList.add("hidden"));
+
+      btnPlayAgain.addEventListener("click", startGame);
+      btnSaveScore.addEventListener("click", submitScore);
+      playerNameInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          submitScore();
+        }
+      });
+
+      fbMsgInput.addEventListener("input", () => {
+        fbCharCount.textContent = fbMsgInput.value.length + "/300";
+      });
+      btnSendFeedback.addEventListener("click", submitFeedback);
+
       // =======================================================================
       // ANIMATION LOOP (STARTED ON WINDOW LOAD)
       // =======================================================================
@@ -1335,6 +1989,8 @@
         loadBestScore();
         initStars();
         resetGame();
+        updateStartBarVisibility();
+        fetchStats(true);
         requestAnimationFrame(gameLoop);
       };
     })();
