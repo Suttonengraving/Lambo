@@ -696,7 +696,7 @@
       "use strict";
 
       // Paste your Google Apps Script Web App /exec URL between the quotes:
-      const API_URL = "PASTE_YOUR_EXEC_URL_HERE";
+      const API_URL = "https://script.google.com/macros/s/AKfycbz2gY9ZFcVDv8AO6N8U1xu62cLOMy_bOX2TO2QhMkIWgUY0lx0_5T9VrQzx19i4_OFMuA/exec";
 
       const W = 360;
       const H = 600;
@@ -1977,10 +1977,18 @@
       // =======================================================================
       // INPUT HANDLING
       // =======================================================================
-      function startGame() {
+function startGame() {
         closeAllOverlays();
         resetGame();
         gameState = "PLAYING";
+        updateStartBarVisibility();
+        unlockAudio();
+      }
+
+      function returnToStart() {
+        closeAllOverlays();
+        resetGame();
+        gameState = "START";
         updateStartBarVisibility();
         unlockAudio();
       }
@@ -1999,9 +2007,12 @@
         } else if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") {
           input.right = true;
         } else if (e.key === " " || e.key === "Enter") {
-          if (gameState === "START" || gameState === "GAMEOVER") {
+          if (gameState === "START") {
             e.preventDefault();
             startGame();
+          } else if (gameState === "GAMEOVER") {
+            e.preventDefault();
+            returnToStart();
           }
         }
       });
@@ -2123,7 +2134,7 @@
       btnOpenFeedbackGO.addEventListener("click", openFeedbackModal);
       btnCloseFeedback.addEventListener("click", () => feedbackModal.classList.add("hidden"));
 
-      btnPlayAgain.addEventListener("click", startGame);
+     btnPlayAgain.addEventListener("click", returnToStart);
       btnSaveScore.addEventListener("click", submitScore);
       playerNameInput.addEventListener("keydown", (e) => {
         if (e.key === "Enter") {
@@ -2152,12 +2163,30 @@
         requestAnimationFrame(gameLoop);
       }
 
+function tryAutoplayIntro() {
+        if (isBgmMuted || bgmVolume <= 0) return;
+        bgmIntro.volume = bgmVolume;
+        activeBgmTrack = "intro";
+        bgmIntro.play().then(() => {
+          audioUnlocked = true;
+        }).catch(() => {
+          const resumeOnce = () => {
+            if (!audioUnlocked) unlockAudio();
+            window.removeEventListener("click", resumeOnce);
+            window.removeEventListener("keydown", resumeOnce);
+          };
+          window.addEventListener("click", resumeOnce);
+          window.addEventListener("keydown", resumeOnce);
+        });
+      }
+
       window.onload = function () {
         loadBestScore();
         initStars();
         resetGame();
         updateStartBarVisibility();
         syncBgm();
+        tryAutoplayIntro();
         fetchStats(true);
         requestAnimationFrame(gameLoop);
       };
