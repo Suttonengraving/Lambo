@@ -54,8 +54,8 @@
       width: 100%;
       max-width: 360px;
       display: flex;
-      align-items: center;
-      justify-content: space-between;
+      flex-direction: column;
+      gap: 6px;
       background: #000000;
       border: 2px solid #ffffff;
       border-radius: 6px;
@@ -63,6 +63,13 @@
       font-size: 13px;
       font-weight: bold;
       letter-spacing: 0.5px;
+    }
+
+    .hud-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
     }
 
     .hud-group {
@@ -94,16 +101,32 @@
       image-rendering: pixelated;
     }
 
+    .audio-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border-top: 1px solid #333333;
+      padding-top: 5px;
+    }
+
+    .audio-btns {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
     .mute-btn {
       background: #000000;
       color: #ffffff;
       border: 2px solid #ffffff;
       border-radius: 4px;
-      padding: 3px 8px;
+      padding: 2px 7px;
       font-family: inherit;
       font-size: 11px;
       font-weight: bold;
       cursor: pointer;
+      white-space: nowrap;
     }
 
     .mute-btn:hover,
@@ -112,13 +135,57 @@
       color: #000000;
     }
 
+    .vol-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex: 1;
+      max-width: 150px;
+    }
+
+    .vol-label {
+      color: #aaaaaa;
+      font-size: 10px;
+      white-space: nowrap;
+    }
+
+    .vol-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      background: #000000;
+      border: 1px solid #ffffff;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .vol-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 10px;
+      height: 14px;
+      background: #ffffff;
+      border: 1px solid #000000;
+      cursor: pointer;
+    }
+
+    .vol-slider::-moz-range-thumb {
+      width: 10px;
+      height: 14px;
+      background: #ffffff;
+      border: 1px solid #000000;
+      border-radius: 0;
+      cursor: pointer;
+    }
+
     /* Game Viewport Frame */
     .canvas-frame {
       position: relative;
       width: 100%;
       max-width: 360px;
       aspect-ratio: 3 / 5;
-      max-height: calc(100vh - 122px);
+      max-height: calc(100vh - 154px);
       background: #000000;
       border: 2px solid #ffffff;
       border-radius: 6px;
@@ -471,30 +538,49 @@
   <div class="arcade-shell">
     <!-- Top HUD -->
     <div class="hud-bar">
-      <div class="hud-group">
-        <div class="hud-item">
-          <span class="hud-label">SCORE</span>
-          <span class="hud-value" id="hudScore">0</span>
-        </div>
-        <div class="hud-item">
-          <svg class="hud-donut-icon" viewBox="0 0 8 8" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect x="2" y="1" width="4" height="1" fill="#fff"/>
-            <rect x="1" y="2" width="6" height="1" fill="#fff"/>
-            <rect x="1" y="3" width="2" height="2" fill="#fff"/>
-            <rect x="5" y="3" width="2" height="2" fill="#fff"/>
-            <rect x="1" y="5" width="6" height="1" fill="#fff"/>
-            <rect x="2" y="6" width="4" height="1" fill="#fff"/>
-            <rect x="2" y="2" width="1" height="1" fill="#000"/>
-            <rect x="5" y="2" width="1" height="1" fill="#000"/>
-          </svg>
-          <span class="hud-value" id="hudDonuts">0</span>
-        </div>
-        <div class="hud-item">
-          <span class="hud-label">BEST</span>
-          <span class="hud-value" id="hudBest">0</span>
+      <div class="hud-row">
+        <div class="hud-group">
+          <div class="hud-item">
+            <span class="hud-label">SCORE</span>
+            <span class="hud-value" id="hudScore">0</span>
+          </div>
+          <div class="hud-item">
+            <svg class="hud-donut-icon" viewBox="0 0 8 8" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="2" y="1" width="4" height="1" fill="#fff"/>
+              <rect x="1" y="2" width="6" height="1" fill="#fff"/>
+              <rect x="1" y="3" width="2" height="2" fill="#fff"/>
+              <rect x="5" y="3" width="2" height="2" fill="#fff"/>
+              <rect x="1" y="5" width="6" height="1" fill="#fff"/>
+              <rect x="2" y="6" width="4" height="1" fill="#fff"/>
+              <rect x="2" y="2" width="1" height="1" fill="#000"/>
+              <rect x="5" y="2" width="1" height="1" fill="#000"/>
+            </svg>
+            <span class="hud-value" id="hudDonuts">0</span>
+          </div>
+          <div class="hud-item">
+            <span class="hud-label">BEST</span>
+            <span class="hud-value" id="hudBest">0</span>
+          </div>
         </div>
       </div>
-      <button class="mute-btn" id="muteBtn" aria-label="Toggle Sound">SFX: ON</button>
+      <div class="audio-controls">
+        <div class="audio-btns">
+          <button class="mute-btn" id="muteBtn" aria-label="Toggle Sound Effects">SFX: ON</button>
+          <button class="mute-btn" id="bgmBtn" aria-label="Toggle Background Music">BGM: ON</button>
+        </div>
+        <div class="vol-wrap">
+          <span class="vol-label">VOL</span>
+          <input
+            class="vol-slider"
+            id="bgmVol"
+            type="range"
+            min="0"
+            max="100"
+            value="50"
+            aria-label="Music Volume"
+          />
+        </div>
+      </div>
     </div>
 
     <!-- Main 1-Bit Game Canvas & Overlays -->
@@ -610,7 +696,7 @@
       "use strict";
 
       // Paste your Google Apps Script Web App /exec URL between the quotes:
-      const API_URL = "https://script.google.com/macros/s/AKfycbz2gY9ZFcVDv8AO6N8U1xu62cLOMy_bOX2TO2QhMkIWgUY0lx0_5T9VrQzx19i4_OFMuA/exec";
+      const API_URL = "PASTE_YOUR_EXEC_URL_HERE";
 
       const W = 360;
       const H = 600;
@@ -623,6 +709,8 @@
       const hudDonuts = document.getElementById("hudDonuts");
       const hudBest = document.getElementById("hudBest");
       const muteBtn = document.getElementById("muteBtn");
+      const bgmBtn = document.getElementById("bgmBtn");
+      const bgmVol = document.getElementById("bgmVol");
       const btnLeft = document.getElementById("btnLeft");
       const btnRight = document.getElementById("btnRight");
 
@@ -807,12 +895,62 @@
       }
 
       // =======================================================================
-      // SYNTHESIZED 8-BIT WEB AUDIO API
+      // SYNTHESIZED 8-BIT WEB AUDIO API + BACKGROUND MUSIC (MP3)
       // =======================================================================
       let audioCtx = null;
       let isMuted = false;
+      let audioUnlocked = false;
+
+      let isBgmMuted = false;
+      let bgmVolume = 0.5;
+      let activeBgmTrack = null;
+
+      const bgmIntro = new Audio("intro.mp3");
+      bgmIntro.loop = true;
+      bgmIntro.preload = "auto";
+
+      const bgmLevel = new Audio("level.mp3");
+      bgmLevel.loop = true;
+      bgmLevel.preload = "auto";
+
+      function syncBgm() {
+        const effVol = isBgmMuted ? 0 : bgmVolume;
+        bgmIntro.volume = effVol;
+        bgmLevel.volume = effVol;
+        bgmBtn.textContent = effVol <= 0 ? "BGM: OFF" : "BGM: ON";
+
+        if (!audioUnlocked) return;
+
+        if (effVol <= 0) {
+          bgmIntro.pause();
+          bgmLevel.pause();
+          return;
+        }
+
+        const wantTrack = gameState === "PLAYING" ? "level" : "intro";
+        if (wantTrack === "level") {
+          if (activeBgmTrack !== "level") {
+            bgmIntro.pause();
+            bgmIntro.currentTime = 0;
+            activeBgmTrack = "level";
+          }
+          if (bgmLevel.paused) {
+            bgmLevel.play().catch(() => {});
+          }
+        } else {
+          if (activeBgmTrack !== "intro") {
+            bgmLevel.pause();
+            bgmLevel.currentTime = 0;
+            activeBgmTrack = "intro";
+          }
+          if (bgmIntro.paused) {
+            bgmIntro.play().catch(() => {});
+          }
+        }
+      }
 
       function unlockAudio() {
+        audioUnlocked = true;
         try {
           if (!audioCtx) {
             const AC = window.AudioContext || window.webkitAudioContext;
@@ -822,6 +960,7 @@
             audioCtx.resume();
           }
         } catch (e) {}
+        syncBgm();
       }
 
       function playTone(type, fStart, fEnd, dur, vol) {
@@ -944,7 +1083,7 @@
         return (
           typeof API_URL === "string" &&
           API_URL.indexOf("https://") === 0 &&
-         API_URL.indexOf("PASTE_YOUR_EXEC_URL_HERE") === -1
+          API_URL.indexOf("PASTE_YOUR_EXEC_URL_HERE") === -1
         );
       }
 
@@ -1624,6 +1763,7 @@
           updateHUD();
           updateStartBarVisibility();
           openGameOverOverlay();
+          syncBgm();
         }
       }
 
@@ -1838,11 +1978,11 @@
       // INPUT HANDLING
       // =======================================================================
       function startGame() {
-        unlockAudio();
         closeAllOverlays();
         resetGame();
         gameState = "PLAYING";
         updateStartBarVisibility();
+        unlockAudio();
       }
 
       window.addEventListener("keydown", (e) => {
@@ -1851,6 +1991,8 @@
           return;
         }
         if (isTypingOrModalOpen()) return;
+
+        unlockAudio();
 
         if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") {
           input.left = true;
@@ -1948,11 +2090,36 @@
         muteBtn.textContent = isMuted ? "SFX: OFF" : "SFX: ON";
       });
 
+      bgmBtn.addEventListener("click", () => {
+        if (isBgmMuted || bgmVolume === 0) {
+          isBgmMuted = false;
+          if (bgmVolume === 0) {
+            bgmVolume = 0.5;
+            bgmVol.value = "50";
+          }
+        } else {
+          isBgmMuted = true;
+        }
+        unlockAudio();
+      });
+
+      bgmVol.addEventListener("input", () => {
+        bgmVolume = Number(bgmVol.value) / 100;
+        if (bgmVolume > 0) isBgmMuted = false;
+        unlockAudio();
+      });
+
       // Overlay & Modal Button Bindings
-      btnOpenBoard.addEventListener("click", openBoardModal);
+      btnOpenBoard.addEventListener("click", () => {
+        unlockAudio();
+        openBoardModal();
+      });
       btnCloseBoard.addEventListener("click", () => boardModal.classList.add("hidden"));
 
-      btnOpenFeedbackStart.addEventListener("click", openFeedbackModal);
+      btnOpenFeedbackStart.addEventListener("click", () => {
+        unlockAudio();
+        openFeedbackModal();
+      });
       btnOpenFeedbackGO.addEventListener("click", openFeedbackModal);
       btnCloseFeedback.addEventListener("click", () => feedbackModal.classList.add("hidden"));
 
@@ -1990,6 +2157,7 @@
         initStars();
         resetGame();
         updateStartBarVisibility();
+        syncBgm();
         fetchStats(true);
         requestAnimationFrame(gameLoop);
       };
